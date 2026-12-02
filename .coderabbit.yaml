@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: en-US
+reviews:
+  profile: assertive
+  auto_review:
+    enabled: true
+    drafts: false
+  auto_approvals:
+    enabled: false
+  path_instructions:
+    - path: "src/*.bas"
+      instructions: >
+        Check Excel VBA compatibility, worksheet-call behavior, Variant errors,
+        numeric precision, date and locale boundaries, Range shapes and use of
+        the intended workbook. Flag auto-running macros and dependencies on
+        external files, networks, COM, private data or tenant-specific settings.
+    - path: "tests/*.bas"
+      instructions: Check synthetic fixtures and assertion coverage. Distinguish source checks from native Excel runs.
+    - path: ".github/workflows/**"
+      instructions: Require immutable action pins and read-only permissions. Keep release binaries out of CI.
