@@ -1,0 +1,11 @@
+*.xlsm
+*.xlam
+*.xlsb
+*.xls
+*.xlsx
+~$*
+.env*
+/private/
+/dist/
+.DS_Store
+__pycache__/
