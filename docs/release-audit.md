@@ -1,0 +1,7 @@
+# Release audit and scope
+
+Source workbook: 12 worksheets and a VBA project. Original binary, metadata, external links, printer settings, cell contents and cached VBA project were excluded. Only generic function logic was extracted. Examples were authored from scratch. No original workbook or Git history is included.
+
+Changes from original: MultipleLookup handles missing matches and invalid columns; financial month names reject out-of-range values; identifier functions enforce character classes and GSTIN syntax accepts alphanumeric entity/check characters; checksum requires the supported PAN-based syntax; INR amount conversion handles negative values, range and rounding without parsing a locale-specific decimal separator; WordCount normalizes whitespace and rejects multi-cell ranges; WorksheetCount uses the caller workbook and supports open workbook names. FuzzyLookup's algorithm and default threshold are retained. The original Saveaddin installer is deliberately excluded; manual installation avoids copying personal workbook data and automatic file replacement.
+
+Static checks are not Excel runtime tests. Before a public binary release: confirm rights to the code, compile imported modules on Windows and Mac, execute the test macro, test add-in loading, inspect generated binary metadata and links, and scan the final Git history. Do not advertise an XLAM as tested until this is complete.
